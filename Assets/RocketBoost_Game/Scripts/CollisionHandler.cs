@@ -3,47 +3,76 @@ using UnityEngine.SceneManagement;
 
 public class CollisionHandler : MonoBehaviour
 {
+    [SerializeField] float reloadSeconds = 2f;
+    [SerializeField] float delaySeconds = 3f;
+    [SerializeField] AudioClip damageAudio;
+    [SerializeField] AudioClip sucessAudio;
+
+    AudioSource audioSource;
+
+    bool isControllable = true;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
+        if (!isControllable) {return;}
+
         switch (collision.gameObject.tag)
         {
             case "StartPoint":
-                //Debug.Log("You have comeback to the start point");
                 break;
 
             case "FinishPoint":
-                LoadNextScene();
-                //Debug.Log("You have reached the Finish point");
+                DelayNextScene();
                 break;
 
             case "PowerUps":
-                //Debug.Log("You have collected a power-up");
                 break;
 
             default:
-                //Debug.Log("You have collided with an object");
-                ReloadScene();
+                StartCrashSequence();
                 break;
         }
-
-        void LoadNextScene()
-        {
-            //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-            int currentScene = SceneManager.GetActiveScene().buildIndex;
-            int nextScene = currentScene + 1;
-
-            if (nextScene == SceneManager.sceneCountInBuildSettings)
-            {
-                nextScene = 0; // Loop back to the first scene if it's the last scene
-            }
-
-            SceneManager.LoadScene(nextScene);
-        }
-
-        void ReloadScene()
-        {
-            int currentScene = SceneManager.GetActiveScene().buildIndex;
-            SceneManager.LoadScene(currentScene);
-        }
     }
+    void LoadNextScene()
+    {
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        int nextScene = currentScene + 1;
+
+        if (nextScene == SceneManager.sceneCountInBuildSettings)
+        {
+            nextScene = 0; // Loop back to the first scene if it's the last scene
+        }
+
+        SceneManager.LoadScene(nextScene);
+    }
+
+    void ReloadScene()
+    {
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentScene);
+    }
+
+    void StartCrashSequence()
+    {
+        isControllable = false;
+        audioSource.Stop();
+        audioSource.PlayOneShot(damageAudio);
+        GetComponent<Movement>().enabled = false;
+        Invoke("ReloadScene", reloadSeconds);
+    }
+
+    void DelayNextScene()
+    {
+        isControllable = false;
+        audioSource.Stop();
+        audioSource.PlayOneShot(sucessAudio);
+        GetComponent<Movement>().enabled = false;
+        Invoke("LoadNextScene", delaySeconds);
+    } 
 }

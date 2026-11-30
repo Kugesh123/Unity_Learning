@@ -99,7 +99,8 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 8
     m_Flags: 0
-  speed: 1000
+  engineAudio: {fileID: 8300000, guid: c33f0847a6af1734d929510fdd2022a4, type: 3}
+  speed: 2000
   rotationSpeed: 100
 --- !u!114 &1039248105595455768
 MonoBehaviour:
@@ -113,6 +114,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c285c05371dce294aa1e7ecde1170e97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+  reloadSeconds: 2
+  delaySeconds: 3
+  damageAudio: {fileID: 8300000, guid: 45df05bd86b444b49bda8811407d3c25, type: 3}
+  sucessAudio: {fileID: 8300000, guid: d308a287909f93b438125a87a6729620, type: 3}
 --- !u!65 &6956473427483605613
 BoxCollider:
   m_ObjectHideFlags: 0

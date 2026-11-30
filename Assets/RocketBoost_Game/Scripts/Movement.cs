@@ -6,6 +6,8 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction movement;
     [SerializeField] InputAction rotation;
+    [SerializeField] AudioClip engineAudio;
+
     Rigidbody rb;
     [SerializeField] float speed = 10f;
     [SerializeField] float rotationSpeed = 10f;
@@ -38,7 +40,7 @@ public class Movement : MonoBehaviour
 
             if (!audioSource.isPlaying)
             {
-                audioSource.Play();
+                audioSource.PlayOneShot(engineAudio);
             }
         }
 
