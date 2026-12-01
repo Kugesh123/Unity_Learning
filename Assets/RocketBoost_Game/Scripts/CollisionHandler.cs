@@ -6,7 +6,9 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] float reloadSeconds = 2f;
     [SerializeField] float delaySeconds = 3f;
     [SerializeField] AudioClip damageAudio;
-    [SerializeField] AudioClip sucessAudio;
+    [SerializeField] AudioClip successAudio;
+    [SerializeField] ParticleSystem damageParticles;
+    [SerializeField] ParticleSystem successParticles;
 
     AudioSource audioSource;
 
@@ -63,15 +65,18 @@ public class CollisionHandler : MonoBehaviour
         isControllable = false;
         audioSource.Stop();
         audioSource.PlayOneShot(damageAudio);
+        damageParticles.Play();
         GetComponent<Movement>().enabled = false;
         Invoke("ReloadScene", reloadSeconds);
+
     }
 
     void DelayNextScene()
     {
         isControllable = false;
         audioSource.Stop();
-        audioSource.PlayOneShot(sucessAudio);
+        audioSource.PlayOneShot(successAudio);
+        successParticles.Play();
         GetComponent<Movement>().enabled = false;
         Invoke("LoadNextScene", delaySeconds);
     } 
