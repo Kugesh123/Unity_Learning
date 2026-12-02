@@ -6,12 +6,14 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction movement;
     [SerializeField] InputAction rotation;
+    [SerializeField] float engineSpeed = 10f;
+    [SerializeField] float rotationSpeed = 10f;
     [SerializeField] AudioClip engineAudio;
+    [SerializeField] ParticleSystem engineParticles;
+    [SerializeField] ParticleSystem LeftEngineParticles;
+    [SerializeField] ParticleSystem RightEngineParticles;
 
     Rigidbody rb;
-    [SerializeField] float speed = 10f;
-    [SerializeField] float rotationSpeed = 10f;
-
     AudioSource audioSource;
 
     private void Start()
@@ -36,17 +38,23 @@ public class Movement : MonoBehaviour
     {
         if (movement.IsPressed())
         {
-            rb.AddRelativeForce(Vector3.up * speed * Time.fixedDeltaTime);
+            rb.AddRelativeForce(Vector3.up * engineSpeed * Time.fixedDeltaTime);
 
             if (!audioSource.isPlaying)
             {
                 audioSource.PlayOneShot(engineAudio);
+            }
+
+            if(!engineParticles.isPlaying)
+            {
+                engineParticles.Play();
             }
         }
 
         else
         {
             audioSource.Stop();
+            engineParticles.Stop();
         }
     }
 

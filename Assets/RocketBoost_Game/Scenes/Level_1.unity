@@ -1590,6 +1590,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7346415434663350033, guid: 917dd28568bfe4278bbe1a7ee8aa2824, type: 3}
+      propertyPath: engineSpeed
+      value: 1000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
