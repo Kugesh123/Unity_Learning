@@ -16,6 +16,7 @@ public class CollisionHandler : MonoBehaviour
     AudioSource audioSource;
 
     bool isControllable = true;
+    bool isCollidable = true;
 
     void Start()
     {
@@ -33,11 +34,16 @@ public class CollisionHandler : MonoBehaviour
         {
             LoadNextScene();
         }
+
+        else if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            isCollidable = !isCollidable;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!isControllable) {return;}
+        if (!isControllable || !isCollidable) {return;}
 
         switch (collision.gameObject.tag)
         {
