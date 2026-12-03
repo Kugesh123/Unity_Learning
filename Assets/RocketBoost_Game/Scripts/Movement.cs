@@ -38,24 +38,34 @@ public class Movement : MonoBehaviour
     {
         if (movement.IsPressed())
         {
-            rb.AddRelativeForce(Vector3.up * engineSpeed * Time.fixedDeltaTime);
-
-            if (!audioSource.isPlaying)
-            {
-                audioSource.PlayOneShot(engineAudio);
-            }
-
-            if(!engineParticles.isPlaying)
-            {
-                engineParticles.Play();
-            }
+            StartMovement();
         }
 
         else
         {
-            audioSource.Stop();
-            engineParticles.Stop();
+            StopMovement();
         }
+    }
+
+    private void StartMovement()
+    {
+        rb.AddRelativeForce(Vector3.up * engineSpeed * Time.fixedDeltaTime);
+
+        if (!audioSource.isPlaying)
+        {
+            audioSource.PlayOneShot(engineAudio);
+        }
+
+        if (!engineParticles.isPlaying)
+        {
+            engineParticles.Play();
+        }
+    }
+
+    private void StopMovement()
+    {
+        audioSource.Stop();
+        engineParticles.Stop();
     }
 
     private void RotationInput()
@@ -64,13 +74,44 @@ public class Movement : MonoBehaviour
 
         if (rotationInput < 0)
         {
-            ApplyRotation(rotationSpeed);
+            RightRotation();
         }
 
         else if (rotationInput > 0)
         {
-            ApplyRotation(-rotationSpeed);
+            LeftRotation();
         }
+
+        else
+        {
+            StopRotationParticles();
+        }
+    }
+
+    private void RightRotation()
+    {
+        ApplyRotation(rotationSpeed);
+
+        if (!RightEngineParticles.isPlaying)
+        {
+            RightEngineParticles.Play();
+        }
+    }
+
+    private void LeftRotation()
+    {
+        ApplyRotation(-rotationSpeed);
+
+        if (!LeftEngineParticles.isPlaying)
+        {
+            LeftEngineParticles.Play();
+        }
+    }
+
+    private void StopRotationParticles()
+    {
+        LeftEngineParticles.Stop();
+        RightEngineParticles.Stop();
     }
 
     private void ApplyRotation(float rotationFrame)

@@ -104,7 +104,7 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 8
     m_Flags: 0
-  engineSpeed: 10
+  engineSpeed: 1000
   rotationSpeed: 100
   engineAudio: {fileID: 8300000, guid: c33f0847a6af1734d929510fdd2022a4, type: 3}
   engineParticles: {fileID: 5475169892915236153}
@@ -362,7 +362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4940884351362868, guid: a3553fd250eb92d4091bebde350c6739, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.03
+      value: -0.23
       objectReference: {fileID: 0}
     - target: {fileID: 4940884351362868, guid: a3553fd250eb92d4091bebde350c6739, type: 3}
       propertyPath: m_LocalRotation.w

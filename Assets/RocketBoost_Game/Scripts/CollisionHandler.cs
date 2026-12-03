@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class CollisionHandler : MonoBehaviour
@@ -10,6 +11,8 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] ParticleSystem damageParticles;
     [SerializeField] ParticleSystem successParticles;
 
+    [SerializeField] InputAction keyButton;
+
     AudioSource audioSource;
 
     bool isControllable = true;
@@ -17,6 +20,19 @@ public class CollisionHandler : MonoBehaviour
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        RespondToDebugKeys();
+    }
+
+    void RespondToDebugKeys()
+    {
+        if (Keyboard.current.lKey.isPressed)
+        {
+            LoadNextScene();
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
