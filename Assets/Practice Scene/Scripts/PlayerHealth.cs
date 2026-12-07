@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class PracticeScript : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
+    public int playerHealth = 100;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,9 +13,6 @@ public class PracticeScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (gameObject.name == "Enemy")
-        {
-            Debug.Log("enemy is here!");
-        }
+        
     }
 }
