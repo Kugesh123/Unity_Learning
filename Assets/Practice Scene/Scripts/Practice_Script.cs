@@ -1,39 +1,32 @@
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Practice_Script : MonoBehaviour
 {
-    Rigidbody rb;
-    int progress = 0;
+    [SerializeField] int coins;
+    //[SerializeField] int number2;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        
     }
 
     void Update()
     {
-        /* if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (coins >= 100)
         {
-            Renderer renderer = GetComponent<Renderer>();
-            renderer.material.color = Color.red;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        }
 
-            PlayerMovement playerMovement = GetComponent<PlayerMovement>();
-            playerMovement.speed = 30f;
-        } */
+        else
+        {
+            Debug.Log(coins);
+        }
     }
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("PowerUps"))
-        {
-            /* PlayerHealth health = GetComponent<PlayerHealth>();
-            health.playerHealth += 20;
-            Debug.Log(health.playerHealth);
-            Destroy(collision.gameObject); */
-
-            progress += 25;
-            Debug.Log("Progress : " + progress + "%");    
-        }
+        
     }
 }
