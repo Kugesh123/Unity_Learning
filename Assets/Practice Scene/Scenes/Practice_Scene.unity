@@ -242,8 +242,8 @@ GameObject:
   - component: {fileID: 533455385}
   - component: {fileID: 533455384}
   - component: {fileID: 533455383}
-  - component: {fileID: 533455390}
-  - component: {fileID: 533455391}
+  - component: {fileID: 533455392}
+  - component: {fileID: 533455393}
   - component: {fileID: 533455382}
   - component: {fileID: 533455388}
   m_Layer: 0
@@ -340,7 +340,7 @@ Transform:
   m_GameObject: {fileID: 533455381}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.05, y: 0.91, z: 0}
+  m_LocalPosition: {x: -10.1, y: 0.91, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -371,9 +371,9 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 120
+  m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &533455390
+--- !u!114 &533455392
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -385,8 +385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a7d378eb1890fc4da536f99c33a4126, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Practice_Script
-  coins: 0
---- !u!114 &533455391
+--- !u!114 &533455393
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -398,7 +397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02cae7f79ec4a01ba3c1b141dbab25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
+  speed: 10
 --- !u!1 &584485939
 GameObject:
   m_ObjectHideFlags: 0
@@ -614,7 +613,7 @@ Transform:
   m_GameObject: {fileID: 627074680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.59, y: 2.630868, z: -10}
+  m_LocalPosition: {x: -10.1, y: 2.400868, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -714,7 +713,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!135 &653967326
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -802,7 +801,7 @@ Transform:
   m_GameObject: {fileID: 653967325}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.32, y: 0.85, z: 0}
+  m_LocalPosition: {x: 0.2, y: 0.85, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -846,7 +845,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 0}
+    TrackingTarget: {fileID: 533455385}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
@@ -878,7 +877,7 @@ Transform:
   m_GameObject: {fileID: 767594177}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.59, y: 2.630868, z: -10}
+  m_LocalPosition: {x: -10.1, y: 2.400868, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -952,11 +951,11 @@ GameObject:
   - component: {fileID: 1259872592}
   m_Layer: 0
   m_Name: Coin (2)
-  m_TagString: StartPoint
+  m_TagString: PowerUps
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!135 &1259872592
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1044,7 +1043,7 @@ Transform:
   m_GameObject: {fileID: 1259872591}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.42, y: 0.85, z: 0}
+  m_LocalPosition: {x: 17.259998, y: 0.85, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1087,11 +1086,11 @@ GameObject:
   - component: {fileID: 1601672187}
   m_Layer: 0
   m_Name: Coin (1)
-  m_TagString: FinishPoint
+  m_TagString: PowerUps
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!135 &1601672187
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1179,7 +1178,7 @@ Transform:
   m_GameObject: {fileID: 1601672186}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.62, y: 0.85, z: 0}
+  m_LocalPosition: {x: 8.48, y: 0.85, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
