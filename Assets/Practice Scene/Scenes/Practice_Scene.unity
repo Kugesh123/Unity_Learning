@@ -243,7 +243,6 @@ GameObject:
   - component: {fileID: 533455384}
   - component: {fileID: 533455383}
   - component: {fileID: 533455392}
-  - component: {fileID: 533455393}
   - component: {fileID: 533455382}
   - component: {fileID: 533455388}
   m_Layer: 0
@@ -340,7 +339,7 @@ Transform:
   m_GameObject: {fileID: 533455381}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.1, y: 0.91, z: 0}
+  m_LocalPosition: {x: -4.36, y: 0.91, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -385,19 +384,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a7d378eb1890fc4da536f99c33a4126, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Practice_Script
---- !u!114 &533455393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 533455381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c02cae7f79ec4a01ba3c1b141dbab25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 10
+  direction: A
+  speed: 6
 --- !u!1 &584485939
 GameObject:
   m_ObjectHideFlags: 0
@@ -613,7 +601,7 @@ Transform:
   m_GameObject: {fileID: 627074680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.1, y: 2.400868, z: -10}
+  m_LocalPosition: {x: -4.36, y: 2.400868, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -708,7 +696,7 @@ GameObject:
   - component: {fileID: 653967327}
   - component: {fileID: 653967326}
   m_Layer: 0
-  m_Name: Coin
+  m_Name: Coin_1
   m_TagString: PowerUps
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -877,7 +865,7 @@ Transform:
   m_GameObject: {fileID: 767594177}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.1, y: 2.400868, z: -10}
+  m_LocalPosition: {x: -4.36, y: 2.400868, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -950,7 +938,7 @@ GameObject:
   - component: {fileID: 1259872593}
   - component: {fileID: 1259872592}
   m_Layer: 0
-  m_Name: Coin (2)
+  m_Name: Coin_3
   m_TagString: PowerUps
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1085,7 +1073,7 @@ GameObject:
   - component: {fileID: 1601672188}
   - component: {fileID: 1601672187}
   m_Layer: 0
-  m_Name: Coin (1)
+  m_Name: Coin_2
   m_TagString: PowerUps
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

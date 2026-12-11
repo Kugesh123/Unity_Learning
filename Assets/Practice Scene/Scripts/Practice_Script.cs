@@ -1,57 +1,71 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class Practice_Script : MonoBehaviour
 {
-    Rigidbody rb;
-    PlayerMovement movement;
-    float timer = 0f;
-    bool speedIncreasing = false;
-    //[SerializeField] float speed = 10f;
+    //Rigidbody rb;
+    [SerializeField] string direction;
+    [SerializeField] float speed; 
+
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        movement = GetComponent<PlayerMovement>();
+        //rb = GetComponent<Rigidbody>();   
+    }
+
+    void Start()
+    {
+        
     }
 
     void Update()
     {
-        //Debug.Log(Time.time);
-        if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
+        direction = "";
+
+        if (Input.GetKey(KeyCode.W))
         {
-            //PlayerMovement movement = GetComponent<PlayerMovement>();
-            movement.speed = 30;
-            timer = 3f;
-            speedIncreasing = true;
+            direction = "W";
         }
 
-        if (speedIncreasing)
+        else if (Input.GetKey(KeyCode.S))
         {
-            timer -= Time.deltaTime;
+            direction = "S";
+        }
 
-            if (timer <= 0)
-            {
-                movement.speed = 10f;
-                speedIncreasing = false;
-            }
+        else if (Input.GetKey(KeyCode.A))
+        {
+            direction = "A";
+        }
+
+        else if (Input.GetKey(KeyCode.D))
+        {
+            direction = "D";
+        }
+
+        switch (direction)
+        {
+            case "W":
+                transform.Translate(Vector3.forward * speed * Time.deltaTime);
+                Debug.Log("Moving Forward");
+                break;
+
+            case "S":
+                transform.Translate(Vector3.back * speed * Time.deltaTime);
+                Debug.Log("Moving Backward");
+                break;
+
+            case "A":
+                transform.Translate(Vector3.left * speed * Time.deltaTime);
+                Debug.Log("Moving Left");
+                break;
+
+            case "D":
+                transform.Translate(Vector3.right * speed * Time.deltaTime);
+                Debug.Log("Moving Right");
+                break;
+
+            default:
+                Debug.Log("No movement!");
+                break;
         }
     }
-
-    /*void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Obstacle"))
-        {
-            health -= 50;
-            //Destroy(collision.gameObject);
-            //Destroy(gameObject);
-            Debug.Log("Player Health Reduced! : " + health);
-
-            if (health <= 0)
-            {
-                Debug.Log("GAME OVER!");
-            }
-        }
-    }*/
 }
